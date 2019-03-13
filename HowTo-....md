@@ -1,6 +1,6 @@
 # Howto ...
 
-## use it with ASP.NET
+## use it with ASP.NET Core
 This is how [jochenjonc](https://github.com/jochenjonc) does it in a ASP.Net Core Web Api project, [tomek14](https://github.com/tomek14) contributed.
 
 ```C#
