@@ -9,7 +9,7 @@ services.AddControllers(options => {
 // Prevent the following exception: 'This method does not     support GeometryCollection arguments' 
 // See: https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL/issues/585 
     options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(Point))); 
-    options.ModelMetadataDetailsProviders.Add(new uppressChildValidationMetadataProvider(typeof(Coordinate))); 
+    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(Coordinate))); 
     options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(LineString))); 
     options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(MultiLineString))); 
 }).AddNewtonsoftJson(options => { 
