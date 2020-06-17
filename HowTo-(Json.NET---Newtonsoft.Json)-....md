@@ -1,22 +1,3 @@
-### System.Text.Json: ASP.NET Core MVC 3.0 or higher
-In `ConfigureServices(IServiceCollection)`:
-```csharp
-services.AddControllers(options => { 
-// Prevent the following exception: 'This method does not     support GeometryCollection arguments' 
-// See: https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL/issues/585 
-    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(Point))); 
-    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(Coordinate))); 
-    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(LineString))); 
-    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(MultiLineString))); 
-}).AddJsonOptions(options =>
-{
-    // this constructor is overloaded.  see other overloads for options.
-    var geoJsonConverterFactory = new GeoJsonConverterFactory();
-    options.JsonSerializerOptions.Converters.Add(geoJsonConverterFactory);
-});
-```
-
----
 ### Json.NET (Newtonsoft.Json): ASP.NET Core MVC 3.0 or higher
 This is a solution that [HarelM](https://github.com/HarelM) and [Buzzology](https://github.com/Buzzology) contributed.
 
