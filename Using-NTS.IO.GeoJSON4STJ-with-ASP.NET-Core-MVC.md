@@ -13,6 +13,9 @@ public void ConfigureServices(IServiceCollection services)
 			var geoJsonConverterFactory = new GeoJsonConverterFactory();
 			options.JsonSerializerOptions.Converters.Add(geoJsonConverterFactory);
 		});
+
+	// it's highly recommended to inject this:
+	services.AddSingleton(NtsGeometryServices.Instance);
 }
 ```
 
