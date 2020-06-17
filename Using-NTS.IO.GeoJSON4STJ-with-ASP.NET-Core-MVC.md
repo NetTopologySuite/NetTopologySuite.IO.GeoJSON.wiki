@@ -14,7 +14,8 @@ public void ConfigureServices(IServiceCollection services)
 			options.JsonSerializerOptions.Converters.Add(geoJsonConverterFactory);
 		});
 
-	// it's highly recommended to inject this:
+	// nothing to do with NTS.IO.GeoJSON4STJ specifically, but a recommended
+	// best-practice is to inject this instead of using the global variable:
 	services.AddSingleton(NtsGeometryServices.Instance);
 }
 ```
