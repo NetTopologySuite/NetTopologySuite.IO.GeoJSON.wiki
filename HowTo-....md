@@ -1,4 +1,23 @@
-### use it with ASP.NET Core v3
+### System.Text.Json: ASP.NET Core MVC 3.0 or higher
+In `ConfigureServices(IServiceCollection)`:
+```csharp
+services.AddControllers(options => { 
+// Prevent the following exception: 'This method does not     support GeometryCollection arguments' 
+// See: https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL/issues/585 
+    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(Point))); 
+    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(Coordinate))); 
+    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(LineString))); 
+    options.ModelMetadataDetailsProviders.Add(new SuppressChildValidationMetadataProvider(typeof(MultiLineString))); 
+}).AddJsonOptions(options =>
+{
+    // this constructor is overloaded.  see other overloads for options.
+    var geoJsonConverterFactory = new GeoJsonConverterFactory();
+    options.JsonSerializerOptions.Converters.Add(geoJsonConverterFactory);
+});
+```
+
+---
+### Json.NET (Newtonsoft.Json): ASP.NET Core MVC 3.0 or higher
 This is a solution that [HarelM](https://github.com/HarelM) and [Buzzology](https://github.com/Buzzology) contributed.
 
 1. Add Newtonsoft.Json package reference   
@@ -22,7 +41,7 @@ services.AddControllers(options => {
 An example of the code in use can be seen in the [IsrealHikingMap](https://github.com/IsraelHikingMap/Site/blob/e38e4b47d333bb86168e02b2731d4b10556a6b43/IsraelHiking.Web/Startup.cs#L66L76) repository.
 
 ---
-### use it with ASP.NET Core prior to v3
+### Json.NET (Newtonsoft.Json): ASP.NET Core MVC 3.0 or higher
 This is how [jochenjonc](https://github.com/jochenjonc) does it in a ASP.Net Core Web Api project, [tomek14](https://github.com/tomek14) contributed.
 
 ```C#
