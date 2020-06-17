@@ -22,7 +22,7 @@ services.AddControllers(options => {
 An example of the code in use can be seen in the [IsrealHikingMap](https://github.com/IsraelHikingMap/Site/blob/e38e4b47d333bb86168e02b2731d4b10556a6b43/IsraelHiking.Web/Startup.cs#L66L76) repository.
 
 ---
-### ASP.NET Core MVC 3.0 or higher
+### ASP.NET Core MVC, pre-3.0
 This is how [jochenjonc](https://github.com/jochenjonc) does it in a ASP.Net Core Web Api project, [tomek14](https://github.com/tomek14) contributed.
 
 ```C#
