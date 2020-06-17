@@ -20,7 +20,7 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-According to some users' experiences with Newtonsoft.Json, you *may* need to tweak your `AddControllers` call like so:
+According to some users' experiences with the Newtonsoft.Json version, you *may* need to tweak your `AddControllers` call like so:
 ```csharp
 		.AddControllers(options =>
 		{
