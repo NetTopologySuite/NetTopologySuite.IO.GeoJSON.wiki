@@ -2,4 +2,4 @@ Welcome to the NetTopologySuite.IO.GeoJSON wiki!
 
 Main Topics:
 
-* [HowTo (Newtonsoft.Json) ...](https://github.com/NetTopologySuite/NetTopologySuite.IO.GeoJSON/wiki/HowTo-(Newtonsoft.Json)-...)
+* [Using NetTopologySuite.IO.GeoJSON with ASP.NET Core MVC](https://github.com/NetTopologySuite/NetTopologySuite.IO.GeoJSON/wiki/Using-NetTopologySuite.IO.GeoJSON-with-ASP.NET-Core-MVC)
