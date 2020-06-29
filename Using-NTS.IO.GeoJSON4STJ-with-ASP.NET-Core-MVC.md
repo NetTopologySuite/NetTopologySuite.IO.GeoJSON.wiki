@@ -144,7 +144,7 @@ namespace YourProjectNamespace.Controllers
 
                 if (forecastFeature.Attributes is null)
                 {
-                    throw new ArgumentException("missing 'attributes' on a feature");
+                    throw new ArgumentException("missing 'properties' on a feature");
                 }
 
                 if (!forecastFeature.Attributes.TryGetJsonObjectPropertyValue("forecast", _jsonOptions.Value.JsonSerializerOptions, out WeatherForecast forecast))
