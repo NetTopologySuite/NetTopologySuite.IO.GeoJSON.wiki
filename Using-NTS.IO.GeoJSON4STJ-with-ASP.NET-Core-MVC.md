@@ -117,7 +117,7 @@ public class WeatherForecastController : ControllerBase
                     {
                         "forecast", new AttributesTable
                         {
-                            { "date", DateTime.Now.AddDays(index) },
+                            { "date", DateOnly.FromDateTime(DateTime.Now.AddDays(index)) },
                             { "temperatureC", Random.Shared.Next(-20, 55) },
                             { "summary", Summaries[Random.Shared.Next(Summaries.Length)] },
                         }
