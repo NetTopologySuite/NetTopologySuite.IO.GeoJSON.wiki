@@ -1,7 +1,22 @@
 The package: https://www.nuget.org/packages/NetTopologySuite.IO.GeoJSON4STJ
 
-# Basic usage
-In `Startup`:
+# Enabling the feature
+## With WebApplicationBuilder (default in .NET 6.0+)
+```csharp
+builder.Services.AddControllers()
+	.AddJsonOptions(options =>
+		{
+			// this constructor is overloaded.  see other overloads for options.
+			var geoJsonConverterFactory = new GeoJsonConverterFactory();
+			options.JsonSerializerOptions.Converters.Add(geoJsonConverterFactory);
+		});
+
+// nothing to do with NTS.IO.GeoJSON4STJ specifically, but a recommended
+// best-practice is to inject this instead of using the global variable:
+builder.Services.AddSingleton(NtsGeometryServices.Instance);
+```
+
+## With Explicit `Startup` class
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
@@ -19,7 +34,7 @@ public void ConfigureServices(IServiceCollection services)
 	services.AddSingleton(NtsGeometryServices.Instance);
 }
 ```
-
+## Either Way...
 According to some users' experiences with the Newtonsoft.Json version, you *may* need to tweak your `AddControllers` call like so:
 ```csharp
 		.AddControllers(options =>
