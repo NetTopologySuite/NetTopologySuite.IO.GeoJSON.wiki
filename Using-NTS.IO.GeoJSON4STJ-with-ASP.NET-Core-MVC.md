@@ -96,13 +96,12 @@ public class WeatherForecastController : ControllerBase
     {
         var geometryFactory = _geometryServices.CreateGeometryFactory();
 
-        var rng = new Random();
         var result = new FeatureCollection();
         for (int index = 0; index < 5; index++)
         {
             result.Add(new Feature
             {
-                Geometry = geometryFactory.CreatePoint(new Coordinate(rng.NextDouble() * 340 - 170, rng.NextDouble() * 160 - 80)),
+                Geometry = geometryFactory.CreatePoint(new Coordinate(Random.Shared.NextDouble() * 340 - 170, Random.Shared.NextDouble() * 160 - 80)),
                 Attributes = new AttributesTable
                 {
                     // by default, an attribute with this property name
@@ -119,8 +118,8 @@ public class WeatherForecastController : ControllerBase
                         "forecast", new AttributesTable
                         {
                             { "date", DateTime.Now.AddDays(index) },
-                            { "temperatureC", rng.Next(-20, 55) },
-                            { "summary", Summaries[rng.Next(Summaries.Length)] },
+                            { "temperatureC", Random.Shared.Next(-20, 55) },
+                            { "summary", Summaries[Random.Shared.Next(Summaries.Length)] },
                         }
                     },
                 },
