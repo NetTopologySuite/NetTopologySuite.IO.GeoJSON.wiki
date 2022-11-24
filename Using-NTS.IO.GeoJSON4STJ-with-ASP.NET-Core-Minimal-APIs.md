@@ -1,4 +1,4 @@
-In keeping with the "minimal" theme that you'll find in most minimal API documentation, this provides a complete example that **does not** include any workarounds for model binding issues.
+In keeping with the "minimal" theme that you'll find in most minimal API documentation, this provides a complete example that **does not** include any workarounds for model validation weirdness that shows up in more involved circumstances.  See the full MVC page for details.
 
 The following is modified from the template that you get from `dotnet new webapi -minimal --no-openapi` in .NET SDK 7.0.100 to do exactly the same as the ASP.NET Core MVC sample does.  Note that OpenAPI is not supported for GeoJSON types (see [#68](https://github.com/NetTopologySuite/NetTopologySuite.IO.GeoJSON/issues/68)).
 ```csharp
