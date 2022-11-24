@@ -71,7 +71,7 @@ app.MapGet("/weatherforecast", () =>
 // POST data is identical to the GET data.
 // if you need to use TryGetJsonObjectPropertyValue, then you will want to use
 // the JsonOptions that you configured earlier, in case of nested GeoJSON
-app.MapPost("/weatherforecast", (FeatureCollection forecastFeatures, IOptionsSnapshot<JsonOptions> jsonOptions) =>
+app.MapPost("/weatherforecast", (FeatureCollection forecastFeatures, IOptions<JsonOptions> jsonOptions) =>
 {
     return forecastFeatures.Select(forecastFeature =>
     {
